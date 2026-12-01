@@ -53,3 +53,23 @@
   (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.a+=.01;p.x+=Math.sin(p.a)*.25;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
     x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fillStyle='rgba(190,148,70,'+(.22+.12*Math.sin(p.a*3))+')';x.fill()});requestAnimationFrame(f)})();
 })();
+
+/* agendamento: envia os dados para o WhatsApp */
+(()=>{
+  const f=document.querySelector('.agenda'),{nome,procedimento,data,horario}=f.elements;
+  const d=new Date(),p=v=>String(v).padStart(2,'0');
+  data.min=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  function check(){
+    nome.setCustomValidity(nome.value.trim().split(/\s+/).length<2?'Digite seu nome e sobrenome.':'');
+    data.setCustomValidity(data.value&&new Date(data.value+'T12:00').getDay()===0?'Domingo não há atendimento. Escolha de segunda a sábado.':'');
+  }
+  f.addEventListener('input',check);f.addEventListener('change',check);
+  f.addEventListener('submit',e=>{
+    e.preventDefault();check();
+    if(!f.reportValidity())return;
+    const dia=data.value.split('-').reverse().join('/');
+    const msg=`Olá, vim pela sua LinkPage e desejo agendamento para data ${dia} e horário ${horario.value}.\n\nNome completo: ${nome.value.trim()}\nProcedimento desejado: ${procedimento.value}`;
+    location.href='https://wa.me/5573999154463?text='+encodeURIComponent(msg);
+  });
+  check();
+})();

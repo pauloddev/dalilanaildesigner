@@ -120,3 +120,17 @@ footer .btn{text-transform:none;letter-spacing:.5px;font-size:12px}
 .logo{width:390px;max-width:70.5vw}
 .logo.small{width:210px;max-width:52.5vw}
 @media (max-width:759px){.logo:not(.small){max-width:calc((100vw - 50px)*.75)}}
+
+/* Agendamento */
+#agendamento{scroll-margin-top:8px}
+.agenda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 12px;max-width:580px;margin:0 auto;padding:28px 20px}
+.agenda .full{grid-column:1/-1}
+.agenda label{display:flex;flex-direction:column;gap:8px;min-width:0;font:600 11px 'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold-t)}
+.agenda input,.agenda select{width:100%;min-width:0;height:52px;padding:0 14px;border:1px solid rgba(201,164,92,.6);border-radius:12px;background-color:#fff;color:var(--ink);
+font:500 18px 'Cormorant Garamond',serif;-webkit-appearance:none;appearance:none}
+.agenda select{padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2380591d' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.agenda input::-webkit-date-and-time-value{text-align:left}
+.agenda input:focus,.agenda select:focus{outline:2px solid var(--gold-d);outline-offset:1px}
+.agenda .note{font-style:italic;font-size:17px;text-align:center}
+.agenda button{width:100%;cursor:pointer}
+@media (max-width:480px){.agenda label{grid-column:1/-1}}
